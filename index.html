@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoe Morgan | Computer & Electrical Engineering</title>
+<meta name="description" content="Portfolio of Zoe Morgan, Computer and Electrical Engineering student at Johns Hopkins University.">
+<style>
+  :root {
+    --heritage:#002D72;      /* JHU Heritage Blue (dark) */
+    --spirit:#68ACE5;        /* JHU Spirit Blue (light) */
+    --spirit-soft:#E6F1FB;
+    --ink:#1a2233;
+    --muted:#5a6478;
+    --bg:#F5F9FD;
+    --card:#ffffff;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:var(--sans); color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--heritage); }
+
+  /* ---------- Hero ---------- */
+  .hero { background:linear-gradient(135deg, var(--heritage) 0%, #0a3d8c 55%, var(--spirit) 140%); color:#fff; }
+  .hero-inner { max-width:960px; margin:0 auto; padding:64px 24px 56px; display:grid; grid-template-columns:1fr 280px; gap:48px; align-items:center; }
+  .eyebrow { font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; color:var(--spirit); font-weight:600; margin:0 0 10px; }
+  .hero h1 { font-family:var(--serif); font-size:3.2rem; line-height:1.1; margin:0 0 12px; }
+  .hero .tag { font-size:1.1rem; color:#dbe9f7; margin:0 0 8px; }
+  .hero .intro { color:#c9ddf2; margin:0 0 26px; max-width:520px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-block; padding:8px 18px; border:2px solid transparent; border-radius:999px; font-weight:600; font-size:0.92rem; text-decoration:none; transition:transform .15s, background .15s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn.primary { background:var(--spirit); color:var(--heritage); }
+  .btn.primary:hover { background:#8cc0ec; }
+  .btn.ghost { border-color:var(--spirit); color:#fff; }
+  .btn.ghost:hover { background:rgba(104,172,229,.2); }
+  .photo { position:relative; }
+  .photo img { width:100%; display:block; border-radius:18px; border:5px solid var(--spirit); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+  .photo::after { content:""; position:absolute; inset:18px -18px -18px 18px; border:2px solid rgba(104,172,229,.5); border-radius:18px; z-index:-1; }
+  .photo { z-index:0; }
+
+  /* ---------- Nav strip ---------- */
+  .strip { background:var(--spirit); }
+  .strip nav { max-width:960px; margin:0 auto; padding:10px 24px; display:flex; flex-wrap:wrap; gap:22px; }
+  .strip a { color:var(--heritage); text-decoration:none; font-weight:600; font-size:0.9rem; }
+  .strip a:hover { text-decoration:underline; }
+
+  /* ---------- Sections ---------- */
+  main { max-width:960px; margin:0 auto; padding:24px 24px 40px; }
+  section { margin-top:44px; }
+  h2 { font-family:var(--serif); color:var(--heritage); font-size:1.7rem; margin:0 0 18px; display:flex; align-items:center; gap:12px; }
+  h2::before { content:""; width:6px; height:28px; border-radius:3px; background:var(--spirit); }
+  .card { background:var(--card); border-radius:14px; box-shadow:0 2px 14px rgba(0,45,114,.08); border-top:4px solid var(--spirit); padding:22px 24px; }
+  .card h3 { font-family:var(--serif); color:var(--heritage); font-size:1.25rem; margin:0 0 2px; }
+  .meta { color:var(--muted); font-size:0.9rem; margin:0 0 10px; }
+  .meta b { color:var(--ink); }
+  .card p { margin:0 0 10px; }
+  .card ul { margin:0 0 4px; padding-left:20px; }
+  .card li { margin-bottom:4px; }
+
+  .project { display:grid; grid-template-columns:240px 1fr; gap:24px; align-items:start; }
+  .project img { width:100%; border-radius:10px; display:block; }
+  .link { font-weight:600; text-decoration:none; }
+  .link:hover { text-decoration:underline; }
+
+  .card ul.chips { padding-left:0; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:8px 0 12px; }
+  .chips li { background:var(--spirit-soft); color:var(--heritage); border:1px solid #c5def4; font-size:0.8rem; font-weight:600; padding:3px 11px; border-radius:999px; margin:0; }
+
+  .stack { display:grid; gap:16px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid3 h4 { margin:0 0 6px; color:var(--heritage); font-size:0.95rem; }
+
+  .learning { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .learning li { background:var(--card); border-left:4px solid var(--spirit); border-radius:8px; padding:10px 14px; box-shadow:0 1px 6px rgba(0,45,114,.06); }
+
+  /* ---------- Footer ---------- */
+  footer { background:var(--heritage); color:#dbe9f7; margin-top:56px; }
+  footer .inner { max-width:960px; margin:0 auto; padding:30px 24px; text-align:center; }
+  footer .quote { font-family:var(--serif); font-style:italic; font-size:1.1rem; color:#fff; margin:0 0 10px; }
+  footer small { color:var(--spirit); }
+
+  @media (max-width:760px) {
+    .hero-inner { grid-template-columns:1fr; gap:32px; padding-top:44px; }
+    .photo { max-width:260px; }
+    .hero h1 { font-size:2.5rem; }
+    .project, .grid2, .grid3, .learning { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Johns Hopkins University · Class of 2030</p>
+      <h1>Zoe Morgan</h1>
+      <p class="tag">Computer &amp; Electrical Engineering</p>
+      <p class="intro">First-year engineering student from Kingston, Jamaica, building where hardware and software meet. Looking for a Summer 2027 internship in software, data, or embedded systems.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/zoe-morgan">GitHub</a>
+        <a class="btn primary" href="https://www.linkedin.com/in/zoe-morgan-03b53934a">LinkedIn</a>
+        <a class="btn ghost" href="mailto:zo3morg4n@gmail.com">Email me</a>
+        <!-- <a class="btn ghost" href="resume.pdf">Resume</a>  add resume.pdf to the repo, then remove the comment marks -->
+      </div>
+    </div>
+    <div class="photo">
+      <img src="images/zoe.jpg" alt="Zoe Morgan on the Johns Hopkins campus">
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+  </nav>
+</div>
+
+<main>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="card">
+      <p>I'm pursuing a Bachelor of Science with a double major in Computer and Electrical Engineering. I'm interested in software development, embedded systems, quality assurance, data analytics, and engineering design.</p>
+      <p>As a QA and data intern, I wrote 100+ software test cases and built R Shiny dashboards; in my design courses, I program Arduino circuits. I enjoy using programming and analytical skills to solve practical problems.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Featured Project</h2>
+    <div class="card project">
+      <a href="https://github.com/zoe-morgan/rube-goldberg-machine"><img src="images/finished-build.jpg" alt="3D-printed ball track and pumpkin candy bucket on the candy trap stage"></a>
+      <div>
+        <h3>Halloween Rube Goldberg Machine</h3>
+        <p class="meta">October 2026 · First-Year Design Cornerstone · 3-person team</p>
+        <p>Built and programmed the first of five stages in a multi-team machine: an ultrasonic sensor detects a hand reaching for candy, triggers an LED and a buzzer, and drives a servo that releases a ball into the next team's stage. I debugged the breadboard circuit and coordinated the handoff with the next team.</p>
+        <ul class="chips"><li>Arduino</li><li>C++</li><li>Embedded systems</li><li>Circuit design</li><li>Debugging</li></ul>
+        <a class="link" href="https://github.com/zoe-morgan/rube-goldberg-machine">Code, circuit and demo →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="stack">
+      <div class="card">
+        <h3>Software QA &amp; Data Analytics Intern</h3>
+        <p class="meta"><b>Epic Technologies</b> · Kingston, Jamaica · June 2026 – August 2026</p>
+        <ul>
+          <li>Wrote and executed 100+ functional and regression test cases for a web-based insurance management system, identifying 3 defects and documenting findings for developers.</li>
+          <li>Queried and cleaned data across multiple related SQL tables, and developed 4 interactive R Shiny dashboards to visualize trends.</li>
+          <li>Applied time-series forecasting and customer segmentation to generate insights for underwriting and customer retention.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Owner / Designer</h3>
+        <p class="meta"><b>Uniquely Beaded 876</b> · January 2023 – Present</p>
+        <p>Design and handcraft custom jewelry, with 150+ pieces sold to 50+ customers; run sales, marketing, inventory, and finances.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Johns Hopkins University</h3>
+        <p class="meta">Baltimore, MD · Expected May 2030</p>
+        <p>Bachelor of Science, Double Major in Computer and Electrical Engineering</p>
+        <ul class="chips"><li>Gateway Computing: Python</li><li>Intermediate Programming</li><li>Calculus II</li><li>Physics I &amp; II</li><li>Digital Systems Fundamentals</li></ul>
+      </div>
+      <div class="card">
+        <h3>Campion College</h3>
+        <p class="meta">Kingston, Jamaica · June 2026</p>
+        <p>High School Diploma with Honors</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="card grid3">
+      <div>
+        <h4>Programming Languages</h4>
+        <ul class="chips"><li>Python</li><li>C</li><li>SQL</li><li>R</li></ul>
+      </div>
+      <div>
+        <h4>Tools &amp; Technologies</h4>
+        <ul class="chips"><li>R Shiny</li><li>Arduino</li><li>Software testing</li><li>Test case design</li><li>Data analysis</li><li>Circuit design</li><li>Prototyping</li></ul>
+      </div>
+      <div>
+        <h4>Areas of Interest</h4>
+        <ul class="chips"><li>Software development</li><li>Embedded systems</li><li>Quality assurance</li><li>Data analytics</li><li>Engineering design</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Currently Learning</h2>
+    <ul class="learning">
+      <li>Software development and programming</li>
+      <li>Embedded systems and hardware integration</li>
+      <li>Computer and electrical engineering applications</li>
+      <li>Data analysis and problem-solving</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p class="quote">Always learning, building, and exploring new ways to apply engineering to real-world challenges.</p>
+    <small>© 2026 Zoe Morgan · Built with GitHub Pages</small>
+  </div>
+</footer>
+
+</body>
+</html>
